@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background: #faf9f6;
+  --foreground: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 60fps 순수 CSS GPU 합성 기반 Ambient Living Wallpaper 유영 애니메이션 */
+@keyframes jsm-float-a {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) rotate(4deg) scale(1.03);
+  }
+}
+
+@keyframes jsm-float-b {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(3deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 20px, 0) rotate(-4deg) scale(1.025);
+  }
+}
+
+@keyframes jsm-float-c {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(-2deg) scale(0.99);
+  }
+  33% {
+    transform: translate3d(12px, 14px, 0) rotate(3deg) scale(1.02);
+  }
+  66% {
+    transform: translate3d(-10px, -16px, 0) rotate(-3deg) scale(1.01);
+  }
+}
+
+.animate-jsm-float-a {
+  animation: jsm-float-a 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-jsm-float-b {
+  animation: jsm-float-b 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-jsm-float-c {
+  animation: jsm-float-c 18s ease-in-out infinite;
+  will-change: transform;
+}
