@@ -1,4 +1,10 @@
-export type ShopType = "1인 PT샵" | "1:1 필라테스" | "PT·필라테스 복합";
+export type IndustryMode = "pt" | "restaurant";
+
+export type ShopType =
+  | "1인 PT샵"
+  | "1:1 필라테스"
+  | "PT·필라테스 복합"
+  | "음식점·주점";
 
 export type TonePreset = "warm_pro" | "concise_polite" | "energetic";
 
@@ -6,7 +12,10 @@ export type ConsultationStage =
   | "첫 문의"
   | "체험 상담 조율"
   | "체험 후 미등록 팔로업"
-  | "만료·재등록 안내";
+  | "만료·재등록 안내"
+  | "기존 회원 · 일정/변경 안내"
+  | "내용 확인 필요"
+  | "예약·이용 안내";
 
 export type InquiryChannel = "카카오톡" | "네이버 톡톡" | "인스타 DM" | "문자/전화";
 
@@ -74,12 +83,15 @@ export interface StoreRepository {
   getQaLogs(): QaLogEntry[];
   addQaLog(entry: QaLogEntry): QaLogEntry[];
   clearQaLogs(): void;
+  getSavedMinutes(): number;
+  addSavedMinutes(minutes: number): number;
 }
 
 const KEYS = {
   STORE_PROFILE: "pt_ai_secretary_store_profile_v1",
   QUEUE_ITEMS: "pt_ai_secretary_queue_items_v1",
   QA_LOGS: "pt_ai_secretary_qa_logs_v1",
+  SAVED_MINUTES: "jsm_saved_minutes_v1",
 } as const;
 
 export const DEFAULT_BASELINE_MANUAL_SECONDS = 240;
@@ -89,6 +101,7 @@ export const CONSULTATION_STAGES: ConsultationStage[] = [
   "체험 상담 조율",
   "체험 후 미등록 팔로업",
   "만료·재등록 안내",
+  "기존 회원 · 일정/변경 안내",
 ];
 
 export const TONE_LABELS: Record<TonePreset, string> = {
@@ -118,7 +131,8 @@ export function createDefaultStoreProfile(): StoreProfile {
     location: "서울 강남구 역삼로 123, 2층 (역삼역 3번 출구 도보 5분)",
     operatingHours: "평일 07:00~22:00 / 토요일 09:00~17:00 (일요일·공휴일 휴무)",
     parkingInfo: "건물 내 기계식/자주식 1시간 30분 무료 주차 지원",
-    trialSessionInfo: "1:1 체험 PT 50분 (체형평가 + 맞춤 운동) 30,000원 / 당일 등록 시 체험비 면제",
+    trialSessionInfo:
+      "1:1 체험 PT 50분 (체형평가 + 맞춤 운동) 30,000원 / 당일 등록 시 체험비 면제",
     bookingPolicy: "수업 24시간 전까지 변경 가능, 당일 취소·노쇼 시 1회 차감",
     refundPolicy: "공정위 표준약관 기준 잔여 횟수 정산 (위약금 10% 및 이용 횟수 공제)",
     tonePreset: "warm_pro",
@@ -146,6 +160,42 @@ export function createDefaultStoreProfile(): StoreProfile {
       },
     ],
     rawNotice: "",
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function createRestaurantDemoProfile(): StoreProfile {
+  return {
+    id: "demo-restaurant",
+    shopName: "신동 야시장 포차 & 이자카야",
+    shopType: "음식점·주점",
+    trainerName: "사장님",
+    location: "전북 익산시 신동 대학로 인근",
+    operatingHours: "매일 17:00~04:00 (라스트오더 03:00)",
+    parkingInfo: "매장 앞 골목 및 인근 공영주차장 이용 가능",
+    trialSessionInfo: "전 메뉴 1~3만 원대 합리적 구성 (안주·꼬치·전골류)",
+    bookingPolicy:
+      "8인 이상 단체석 예약 가능 / 당일 예약 변경·취소는 최소 2시간 전 연락 부탁드립니다. 전원 실물 신분증 지참 필수(미성년자 출입 제한). 외부 케이크는 사전 문의 시 허용됩니다.",
+    refundPolicy: "예약금 결제 시 매장 기준 및 공정위 약관에 따라 환불 안내",
+    tonePreset: "warm_pro",
+    programs: [
+      {
+        id: "rest-menu",
+        name: "대표 안주·이자카야 메뉴",
+        sessionsOrDuration: "전 메뉴",
+        priceText: "10,000원 ~ 30,000원대",
+        notes: "모듬꼬치, 얼큰 어묵전골, 육회 등",
+      },
+      {
+        id: "rest-group",
+        name: "8인 이상 단체석 예약",
+        sessionsOrDuration: "영업시간 내",
+        priceText: "별도 좌석비 없음",
+        notes: "전원 신분증 지참 필수",
+      },
+    ],
+    rawNotice:
+      "영업 17:00~04:00, 전 메뉴 1~3만 원대(10,000원~30,000원), 신분증 지참 필수(미성년자 출입 제한), 외부 케이크 사전 문의 시 허용, 8인 이상 단체석 예약 가능",
     updatedAt: new Date().toISOString(),
   };
 }
@@ -202,9 +252,6 @@ function safeParse<T>(raw: string | null, fallback: T): T {
   }
 }
 
-/**
- * 추후 DB(Supabase/PostgreSQL 등) 교체를 염두에 둔 저장소 어댑터.
- */
 class LocalStoreRepository implements StoreRepository {
   getStoreProfile(): StoreProfile {
     if (!isBrowser()) return createDefaultStoreProfile();
@@ -260,6 +307,21 @@ class LocalStoreRepository implements StoreRepository {
   clearQaLogs(): void {
     if (!isBrowser()) return;
     window.localStorage.setItem(KEYS.QA_LOGS, JSON.stringify([]));
+  }
+
+  getSavedMinutes(): number {
+    if (!isBrowser()) return 0;
+    const raw = window.localStorage.getItem(KEYS.SAVED_MINUTES);
+    const num = Number(raw ?? 0);
+    return Number.isFinite(num) && num >= 0 ? num : 0;
+  }
+
+  addSavedMinutes(minutes: number): number {
+    const next = this.getSavedMinutes() + minutes;
+    if (isBrowser()) {
+      window.localStorage.setItem(KEYS.SAVED_MINUTES, String(next));
+    }
+    return next;
   }
 }
 

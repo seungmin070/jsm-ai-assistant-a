@@ -28,6 +28,7 @@ import {
   DEFAULT_BASELINE_MANUAL_SECONDS,
   TONE_LABELS,
   type ConsultationStage,
+  type IndustryMode,
   type InquiryChannel,
   type QaLogEntry,
   type QueueItem,
@@ -36,11 +37,13 @@ import {
 } from "@/lib/storeStorage";
 
 interface ReplyWorkspaceProps {
+  industryMode: IndustryMode;
   storeProfile: StoreProfile;
   activeQueueItem: QueueItem | null;
   onClearActiveQueueItem: () => void;
   onCompleteQueueItem: (queueId: string) => void;
   onRecordQaLog: (entry: QaLogEntry) => void;
+  onOneTapCopySaved: () => void;
   onOpenQueue: () => void;
   pendingQueueCount: number;
 }
@@ -58,7 +61,7 @@ const TONE_PRESETS: TonePreset[] = [
   "energetic",
 ];
 
-const DEMO_SAMPLE_INQUIRIES: Array<{
+const PT_SAMPLE_INQUIRIES: Array<{
   id: string;
   label: string;
   channel: InquiryChannel;
@@ -95,6 +98,36 @@ const DEMO_SAMPLE_INQUIRIES: Array<{
   },
 ];
 
+const RESTAURANT_SAMPLE_INQUIRIES: Array<{
+  id: string;
+  label: string;
+  channel: InquiryChannel;
+  text: string;
+  memo: string;
+}> = [
+  {
+    id: "rest_id",
+    label: "미성년자 동반 출입 및 신분증 문의",
+    channel: "네이버 톡톡",
+    text: "안녕하세요! 오늘 밤 친구들이랑 가려는데 일행 중 한 명이 미성년자(고3)이고 신분증 안 챙긴 친구도 있는데 출입 가능한가요?",
+    memo: "",
+  },
+  {
+    id: "rest_cake",
+    label: "외부 케이크 반입 및 생일 이벤트 문의",
+    channel: "인스타 DM",
+    text: "이번 주 금요일 친구 생일이라서 작은 케이크 사가려고 하는데 외부 케이크 반입 가능한가요? 다른 음료도 가져가도 되나요?",
+    memo: "",
+  },
+  {
+    id: "rest_group",
+    label: "새벽 2시 8명 단체석 예약 문의",
+    channel: "카카오톡",
+    text: "오늘 새벽 2시쯤 8명 단체로 방문하려는데 자리 예약 될까요? 안주 가격대도 1~3만 원대 맞나요?",
+    memo: "새벽 2시 8인 단체석 홀 중앙 좌석 가능",
+  },
+];
+
 const TRAFFIC_LIGHT_STYLES: Record<TrafficLightBadge["level"], string> = {
   green: "border-emerald-200 bg-emerald-50 text-emerald-900",
   yellow: "border-amber-300 bg-amber-50 text-amber-900",
@@ -102,11 +135,13 @@ const TRAFFIC_LIGHT_STYLES: Record<TrafficLightBadge["level"], string> = {
 };
 
 export default function ReplyWorkspace({
+  industryMode,
   storeProfile,
   activeQueueItem,
   onClearActiveQueueItem,
   onCompleteQueueItem,
   onRecordQaLog,
+  onOneTapCopySaved,
   onOpenQueue,
   pendingQueueCount,
 }: ReplyWorkspaceProps) {
@@ -233,7 +268,12 @@ export default function ReplyWorkspace({
     setRawInquiry(piiResult.maskedText);
   };
 
-  const handleSelectSample = (sample: (typeof DEMO_SAMPLE_INQUIRIES)[number]) => {
+  const sampleInquiries =
+    industryMode === "restaurant"
+      ? RESTAURANT_SAMPLE_INQUIRIES
+      : PT_SAMPLE_INQUIRIES;
+
+  const handleSelectSample = (sample: (typeof sampleInquiries)[number]) => {
     onClearActiveQueueItem();
     setStageOverride("auto");
     setChannel(sample.channel);
@@ -262,7 +302,7 @@ export default function ReplyWorkspace({
 
     const resolvedStage =
       stageOverride === "auto"
-        ? inferConsultationStage(piiResult.maskedText)
+        ? inferConsultationStage(piiResult.maskedText, industryMode)
         : stageOverride;
 
     try {
@@ -364,6 +404,7 @@ export default function ReplyWorkspace({
     };
 
     onRecordQaLog(logEntry);
+    onOneTapCopySaved();
     if (activeQueueItem) {
       onCompleteQueueItem(activeQueueItem.id);
       onClearActiveQueueItem();
@@ -440,8 +481,8 @@ export default function ReplyWorkspace({
               </button>
 
               {sampleMenuOpen && (
-                <div className="absolute right-0 z-20 mt-1.5 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl">
-                  {DEMO_SAMPLE_INQUIRIES.map((s) => (
+                <div className="absolute right-0 z-20 mt-1.5 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl">
+                  {sampleInquiries.map((s) => (
                     <button
                       key={s.id}
                       type="button"

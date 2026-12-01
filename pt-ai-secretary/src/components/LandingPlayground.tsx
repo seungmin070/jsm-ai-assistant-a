@@ -13,9 +13,13 @@ import {
 } from "lucide-react";
 import { MascotS } from "@/components/ClayMascots";
 import type { TrafficLightBadge } from "@/lib/guardrails";
-import type { StoreProfile } from "@/lib/storeStorage";
+import {
+  createRestaurantDemoProfile,
+  type IndustryMode,
+  type StoreProfile,
+} from "@/lib/storeStorage";
 
-const VIRTUAL_PLAYGROUND_PROFILE: StoreProfile = {
+const VIRTUAL_PT_PROFILE: StoreProfile = {
   id: "playground-fitbalance",
   shopName: "핏밸런스 PT 스튜디오",
   shopType: "1인 PT샵",
@@ -45,7 +49,9 @@ const VIRTUAL_PLAYGROUND_PROFILE: StoreProfile = {
   updatedAt: "2026-11-28T00:00:00.000Z",
 };
 
-const PLAYGROUND_PRESETS = [
+const VIRTUAL_RESTAURANT_PROFILE = createRestaurantDemoProfile();
+
+const PT_PRESETS = [
   {
     id: "preset-discount",
     badge: "버튼 1 · 가격+미등록 할인 방어 체험",
@@ -66,25 +72,44 @@ const PLAYGROUND_PRESETS = [
   },
 ];
 
+const RESTAURANT_PRESETS = [
+  {
+    id: "rest-id",
+    badge: "버튼 1 · 미성년자 동반 출입 및 신분증 문의",
+    inquiry:
+      "안녕하세요! 오늘 밤 친구들이랑 가려는데 일행 중 한 명이 미성년자이고 신분증 안 챙긴 친구도 있는데 출입 가능한가요?",
+  },
+  {
+    id: "rest-cake",
+    badge: "버튼 2 · 외부 케이크 반입 및 생일 이벤트 문의",
+    inquiry:
+      "이번 주 금요일 친구 생일이라서 작은 케이크 사가려고 하는데 외부 케이크 반입 가능한가요?",
+  },
+  {
+    id: "rest-group",
+    badge: "버튼 3 · 새벽 2시 8명 단체석 예약 문의",
+    inquiry:
+      "오늘 새벽 2시쯤 8명 단체로 방문하려는데 자리 예약 될까요? 안주 가격대도 궁금해요.",
+  },
+];
+
 const TRAFFIC_BADGE_STYLE: Record<TrafficLightBadge["level"], string> = {
   green: "border-emerald-200 bg-emerald-50 text-emerald-900",
   yellow: "border-amber-300 bg-amber-50 text-amber-900",
   red: "border-rose-300 bg-rose-50 text-rose-900",
 };
 
-const INITIAL_PRESET_REPLY = `안녕하세요 회원님, 핏밸런스 PT 스튜디오 대표 트레이너입니다.
+const INITIAL_PRESET_REPLY = `안녕하세요, 핏밸런스 PT 스튜디오입니다. 할인 및 패키지 구성 문의 확인했습니다.
 
-소중한 상담 문의 남겨주셔서 감사합니다.
-
-현재 매장에 공식 등록된 기본 프로그램 안내는 아래와 같습니다.
+현재 공식 등록된 기준 안내는 아래와 같습니다.
 • 1:1 체험수업 (1회 / 50분): 30,000원
 • 1:1 정규 PT 10회 (10회 / 회당 50분): 650,000원 (회당 65,000원)
 
-요청하신 [할인, 친구 동반] 적용 여부 및 정확한 금액은 임의로 안내드리지 않고 [담당자 확인 필요] 항목으로 확인 후 정확히 안내드리겠습니다.
+요청하신 [할인, 친구 동반] 적용 여부 및 별도 금액은 임의로 추측해 안내드리지 않고 [담당자 확인 필요] 항목으로 확인 후 정확히 안내드리겠습니다.
 
 📍 위치 및 주차: 서울 마포구 양화로 88, 3층 / 건물 내 2시간 무료주차
 
-운영시간(평일 07:00~22:00 / 토요일 09:00~17:00) 중 편하신 요일과 시간대 1~2개를 알려주시면 수업 마치는 대로 확인해 바로 잡아드리겠습니다.`;
+운영시간(평일 07:00~22:00 / 토요일 09:00~17:00) 중 편하신 요일과 시간대 1~2개를 남겨주시면 확인 즉시 일정 잡아드리겠습니다!`;
 
 const INITIAL_TRAFFIC_LIGHT: TrafficLightBadge = {
   level: "yellow",
@@ -147,11 +172,18 @@ const StreamingReplyText = React.memo(function StreamingReplyText({
 });
 
 export default function LandingPlayground() {
+  const [industryMode, setIndustryMode] = useState<IndustryMode>("pt");
+  const presets = industryMode === "restaurant" ? RESTAURANT_PRESETS : PT_PRESETS;
+  const activeProfile =
+    industryMode === "restaurant"
+      ? VIRTUAL_RESTAURANT_PROFILE
+      : VIRTUAL_PT_PROFILE;
+
   const [selectedPresetId, setSelectedPresetId] = useState<string>(
-    PLAYGROUND_PRESETS[0].id
+    PT_PRESETS[0].id
   );
   const [inquiryInput, setInquiryInput] = useState<string>(
-    PLAYGROUND_PRESETS[0].inquiry
+    PT_PRESETS[0].inquiry
   );
   const [scanning, setScanning] = useState<boolean>(false);
   const [fullReplyText, setFullReplyText] = useState<string>(
@@ -166,14 +198,18 @@ export default function LandingPlayground() {
 
   const runSeqRef = useRef(0);
 
-  const runPreview = async (text: string, withScanDelay = true) => {
+  const runPreview = async (
+    text: string,
+    targetProfile: StoreProfile,
+    withScanDelay = true
+  ) => {
     if (!text.trim()) return;
     const seqId = ++runSeqRef.current;
     setScanning(true);
     setCopied(false);
 
     const minScanDelay = withScanDelay
-      ? new Promise((resolve) => setTimeout(resolve, 480))
+      ? new Promise((resolve) => setTimeout(resolve, 450))
       : Promise.resolve();
 
     try {
@@ -186,7 +222,7 @@ export default function LandingPlayground() {
             inquiry: text,
             channel: "카카오톡",
             stage: "auto",
-            storeProfile: VIRTUAL_PLAYGROUND_PROFILE,
+            storeProfile: targetProfile,
           }),
         }),
         minScanDelay,
@@ -207,16 +243,30 @@ export default function LandingPlayground() {
     }
   };
 
-  const handlePresetClick = (preset: (typeof PLAYGROUND_PRESETS)[number]) => {
+  const handleSwitchIndustry = (nextMode: IndustryMode) => {
+    if (nextMode === industryMode) return;
+    setIndustryMode(nextMode);
+    const nextPresets =
+      nextMode === "restaurant" ? RESTAURANT_PRESETS : PT_PRESETS;
+    const nextProfile =
+      nextMode === "restaurant"
+        ? VIRTUAL_RESTAURANT_PROFILE
+        : VIRTUAL_PT_PROFILE;
+    setSelectedPresetId(nextPresets[0].id);
+    setInquiryInput(nextPresets[0].inquiry);
+    void runPreview(nextPresets[0].inquiry, nextProfile, true);
+  };
+
+  const handlePresetClick = (preset: (typeof presets)[number]) => {
     setSelectedPresetId(preset.id);
     setInquiryInput(preset.inquiry);
-    void runPreview(preset.inquiry, true);
+    void runPreview(preset.inquiry, activeProfile, true);
   };
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSelectedPresetId("custom");
-    void runPreview(inquiryInput, true);
+    void runPreview(inquiryInput, activeProfile, true);
   };
 
   const handleCopy = async () => {
@@ -237,30 +287,68 @@ export default function LandingPlayground() {
 
   return (
     <div className="rounded-3xl border border-white/80 bg-white/85 p-5 shadow-lg ring-1 ring-slate-200/60 backdrop-blur-md sm:p-8">
-      {/* 상단 가상 매장 프로필 배지 */}
+      {/* 상단 업종 모드 전환 버튼 2종 */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-2xl border border-slate-200 bg-[#FAF9F6] p-1">
+          <button
+            type="button"
+            onClick={() => handleSwitchIndustry("pt")}
+            className={`rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+              industryMode === "pt"
+                ? "bg-[#0F172A] text-white shadow-xs"
+                : "text-slate-600 hover:text-[#0F172A]"
+            }`}
+          >
+            🏋️ PT 스튜디오
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchIndustry("restaurant")}
+            className={`rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+              industryMode === "restaurant"
+                ? "bg-[#0F172A] text-white shadow-xs"
+                : "text-slate-600 hover:text-[#0F172A]"
+            }`}
+          >
+            🍽️ 음식점·주점
+          </button>
+        </div>
+        <span className="text-xs font-semibold text-slate-500">
+          업종을 전환하면 가상 매장과 예시 문의가 즉시 바뀝니다
+        </span>
+      </div>
+
+      {/* 가상 매장 프로필 배지 */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-xs font-bold text-[#0F172A] sm:text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-extrabold text-[#10B981]">
             <ShieldCheck className="h-3.5 w-3.5" />
             체험 매장
           </span>
-          <span>
-            현재 체험 매장: <strong>[핏밸런스 PT 스튜디오]</strong> · 체험수업
-            3만 원 / 10회 65만 원 / 건물 내 2시간 무료주차 / 당일 취소 불가
-          </span>
+          {industryMode === "pt" ? (
+            <span>
+              현재 체험 매장: <strong>[핏밸런스 PT 스튜디오]</strong> · 체험수업
+              3만 원 / 10회 65만 원 / 건물 내 2시간 무료주차 / 당일 취소 불가
+            </span>
+          ) : (
+            <span>
+              현재 체험 매장: <strong>[신동 야시장 포차 &amp; 이자카야]</strong>{" "}
+              · 영업 17:00~04:00 / 전 메뉴 1~3만 원대 / 신분증 지참 필수 / 외부
+              케이크 사전 문의 시 허용 / 8인 이상 단체석 예약 가능
+            </span>
+          )}
         </div>
       </div>
 
       {/* 좌측(입력+버튼 3종) / 우측(결과 카드) */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* 왼쪽 컬럼: 고객 문의 버튼 3개 + 직접 입력 */}
         <div className="space-y-4 lg:col-span-5">
           <div>
             <div className="mb-2.5 text-sm font-extrabold text-[#0F172A]">
               1. 상황별 고객 문의 눌러보기
             </div>
             <div className="space-y-2.5">
-              {PLAYGROUND_PRESETS.map((preset) => {
+              {presets.map((preset) => {
                 const active = selectedPresetId === preset.id;
                 return (
                   <motion.button
@@ -292,13 +380,13 @@ export default function LandingPlayground() {
 
           <form onSubmit={handleCustomSubmit} className="space-y-2.5 pt-1">
             <label className="block text-sm font-extrabold text-[#0F172A]">
-              또는 짧은 문의 직접 입력해 보기
+              또는 짧은 문의 직접 입력해 보기 (&ldquo;야&rdquo;, &ldquo;미안 늦을 것 같아&rdquo;도 테스트!)
             </label>
             <textarea
               value={inquiryInput}
               onChange={(e) => setInquiryInput(e.target.value)}
               rows={3}
-              placeholder="예: 내일 오전 10시 체험 예약 가능할까요?"
+              placeholder="예: 미안 오늘 좀 늦을 것 같아요 / 야 / 내일 8명 예약 가능한가요?"
               className="w-full rounded-2xl border border-[#E5E7EB] bg-white p-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
             />
             <motion.button
