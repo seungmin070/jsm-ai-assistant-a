@@ -94,9 +94,11 @@ const RESTAURANT_PRESETS = [
 ];
 
 const TRAFFIC_BADGE_STYLE: Record<TrafficLightBadge["level"], string> = {
-  green: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  yellow: "border-amber-300 bg-amber-50 text-amber-900",
-  red: "border-rose-300 bg-rose-50 text-rose-900",
+  green:
+    "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/70 dark:text-emerald-200",
+  yellow:
+    "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/70 dark:text-amber-200",
+  red: "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/70 dark:text-rose-200",
 };
 
 const INITIAL_PRESET_REPLY = `안녕하세요, 핏밸런스 PT 스튜디오입니다. 할인 및 패키지 구성 문의 확인했습니다.
@@ -160,7 +162,7 @@ const StreamingReplyText = React.memo(function StreamingReplyText({
   const isTyping = Boolean(fullText) && charCount < fullText.length;
 
   return (
-    <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 sm:text-[15px]">
+    <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200 sm:text-[15px]">
       {fullText
         ? fullText.slice(0, charCount)
         : "왼쪽 예시 문의를 클릭하면 카톡용 답변 초안이 즉시 생성됩니다."}
@@ -286,17 +288,17 @@ export default function LandingPlayground() {
   };
 
   return (
-    <div className="rounded-3xl border border-white/80 bg-white/85 p-5 shadow-lg ring-1 ring-slate-200/60 backdrop-blur-md sm:p-8">
+    <div className="rounded-3xl border border-white/80 bg-white/85 p-5 shadow-lg ring-1 ring-slate-200/60 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700 sm:p-8">
       {/* 상단 업종 모드 전환 버튼 2종 */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-2xl border border-slate-200 bg-[#FAF9F6] p-1">
+        <div className="inline-flex rounded-2xl border border-slate-200 bg-[#FAF9F6] p-1 dark:border-slate-700 dark:bg-slate-900/70">
           <button
             type="button"
             onClick={() => handleSwitchIndustry("pt")}
             className={`rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
               industryMode === "pt"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-slate-600 hover:text-[#0F172A]"
+                ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#10B981]"
+                : "text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             🏋️ PT 스튜디오
@@ -306,22 +308,22 @@ export default function LandingPlayground() {
             onClick={() => handleSwitchIndustry("restaurant")}
             className={`rounded-xl px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
               industryMode === "restaurant"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-slate-600 hover:text-[#0F172A]"
+                ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#10B981]"
+                : "text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             🍽️ 음식점·주점
           </button>
         </div>
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
           업종을 전환하면 가상 매장과 예시 문의가 즉시 바뀝니다
         </span>
       </div>
 
       {/* 가상 매장 프로필 배지 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-xs font-bold text-[#0F172A] sm:text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] px-4 py-3 text-xs font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 sm:text-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-extrabold text-[#10B981]">
+          <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-extrabold text-[#10B981] dark:bg-slate-800">
             <ShieldCheck className="h-3.5 w-3.5" />
             체험 매장
           </span>
@@ -344,7 +346,7 @@ export default function LandingPlayground() {
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
           <div>
-            <div className="mb-2.5 text-sm font-extrabold text-[#0F172A]">
+            <div className="mb-2.5 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               1. 상황별 고객 문의 눌러보기
             </div>
             <div className="space-y-2.5">
@@ -358,8 +360,8 @@ export default function LandingPlayground() {
                     onClick={() => handlePresetClick(preset)}
                     className={`w-full rounded-2xl border p-3.5 text-left transition ${
                       active
-                        ? "border-[#0F172A] bg-[#0F172A] text-white shadow-sm"
-                        : "border-[#E5E7EB] bg-[#FAF9F6] text-[#0F172A] hover:border-slate-300 hover:bg-slate-100/70"
+                        ? "border-[#0F172A] bg-[#0F172A] text-white shadow-sm dark:border-emerald-500/80 dark:bg-slate-900"
+                        : "border-[#E5E7EB] bg-[#FAF9F6] text-[#0F172A] hover:border-slate-300 hover:bg-slate-100/70 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-900"
                     }`}
                   >
                     <div className="text-xs font-extrabold text-[#10B981]">
@@ -367,7 +369,7 @@ export default function LandingPlayground() {
                     </div>
                     <div
                       className={`mt-1 text-sm font-medium leading-snug ${
-                        active ? "text-slate-100" : "text-slate-700"
+                        active ? "text-slate-100" : "text-slate-700 dark:text-slate-300"
                       }`}
                     >
                       &ldquo;{preset.inquiry}&rdquo;
@@ -379,7 +381,7 @@ export default function LandingPlayground() {
           </div>
 
           <form onSubmit={handleCustomSubmit} className="space-y-2.5 pt-1">
-            <label className="block text-sm font-extrabold text-[#0F172A]">
+            <label className="block text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               또는 짧은 문의 직접 입력해 보기 (&ldquo;야&rdquo;, &ldquo;미안 늦을 것 같아&rdquo;도 테스트!)
             </label>
             <textarea
@@ -387,13 +389,13 @@ export default function LandingPlayground() {
               onChange={(e) => setInquiryInput(e.target.value)}
               rows={3}
               placeholder="예: 미안 오늘 좀 늦을 것 같아요 / 야 / 내일 8명 예약 가능한가요?"
-              className="w-full rounded-2xl border border-[#E5E7EB] bg-white p-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+              className="w-full rounded-2xl border border-[#E5E7EB] bg-white p-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#10B981]"
             />
             <motion.button
               type="submit"
               whileTap={{ scale: 0.98 }}
               disabled={scanning || !inquiryInput.trim()}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600"
             >
               {scanning ? (
                 <>
@@ -411,18 +413,18 @@ export default function LandingPlayground() {
         </div>
 
         {/* 오른쪽 컬럼: 결과 카드 */}
-        <div className="flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 sm:p-5 lg:col-span-7">
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-700 dark:bg-slate-900/60 sm:p-5 lg:col-span-7">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 dark:border-emerald-700/70 dark:bg-emerald-950/70">
                   <MascotS size={22} trackEyes={false} />
                 </span>
-                <span className="text-sm font-extrabold text-[#0F172A]">
+                <span className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   2. S (Safe) 답변 & 안전 신호등 결과
                 </span>
               </div>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-slate-600 ring-1 ring-[#E5E7EB]">
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-slate-600 ring-1 ring-[#E5E7EB] dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
                 자동 판별: {detectedStage}
               </span>
             </div>
@@ -442,11 +444,11 @@ export default function LandingPlayground() {
               </div>
             )}
 
-            <div className="mt-3 min-h-[225px] rounded-2xl border border-[#E5E7EB] bg-white p-4">
+            <div className="mt-3 min-h-[225px] rounded-2xl border border-[#E5E7EB] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/90">
               {scanning ? (
                 <div className="flex h-[195px] flex-col items-center justify-center gap-3 text-center">
                   <MascotS size={64} animateFloat trackEyes={false} floatDistance={6} />
-                  <div className="text-sm font-extrabold text-[#0F172A]">
+                  <div className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     S 비서가 매장 규정·가격표를 스캔하고 있어요...
                   </div>
                   <div className="h-2 w-56 overflow-hidden rounded-full bg-slate-100">

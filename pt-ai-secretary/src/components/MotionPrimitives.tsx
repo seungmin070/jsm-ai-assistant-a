@@ -280,7 +280,7 @@ export function FloatingPetS() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.94 }}
             transition={{ type: "spring", ...SPRING_PHYSICS }}
-            className="whitespace-nowrap rounded-2xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg"
+            className="whitespace-nowrap rounded-2xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg dark:border-emerald-700 dark:bg-slate-800 dark:text-slate-100"
           >
             원장님, 3초 체험해 보실래요?
           </motion.div>
@@ -296,7 +296,7 @@ export function FloatingPetS() {
         whileHover={{ y: -3, scale: 1.05 }}
         whileTap={{ scale: 0.94 }}
         transition={{ type: "spring", ...SPRING_PHYSICS }}
-        className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200/80 bg-white/90 shadow-lg backdrop-blur-md transition hover:border-[#10B981]"
+        className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200/80 bg-white/90 shadow-lg backdrop-blur-md transition hover:border-[#10B981] dark:border-emerald-700/70 dark:bg-slate-800/90"
       >
         <MascotS size={40} trackEyes={false} />
       </motion.button>

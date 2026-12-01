@@ -129,9 +129,11 @@ const RESTAURANT_SAMPLE_INQUIRIES: Array<{
 ];
 
 const TRAFFIC_LIGHT_STYLES: Record<TrafficLightBadge["level"], string> = {
-  green: "border-emerald-200 bg-emerald-50 text-emerald-900",
-  yellow: "border-amber-300 bg-amber-50 text-amber-900",
-  red: "border-rose-300 bg-rose-50 text-rose-900",
+  green:
+    "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/70 dark:text-emerald-200",
+  yellow:
+    "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/70 dark:text-amber-200",
+  red: "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/70 dark:text-rose-200",
 };
 
 export default function ReplyWorkspace({
@@ -419,7 +421,7 @@ export default function ReplyWorkspace({
     <div className={`space-y-4 ${hasGeneratedReply ? "pb-24" : ""}`}>
       {/* 부재중 대기열 연결/알림 */}
       {activeQueueItem ? (
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/85 px-4 py-3 text-sm font-semibold text-amber-950 shadow-sm backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/85 px-4 py-3 text-sm font-semibold text-amber-950 shadow-sm backdrop-blur-md dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200">
           <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 shrink-0 text-[#F59E0B]" />
             <span>대기열 [{activeQueueItem.customerLabel}] 응대 중</span>
@@ -427,7 +429,7 @@ export default function ReplyWorkspace({
           <button
             type="button"
             onClick={onClearActiveQueueItem}
-            className="text-sm font-bold text-amber-700 underline underline-offset-2"
+            className="text-sm font-bold text-amber-700 underline underline-offset-2 dark:text-amber-300"
           >
             해제
           </button>
@@ -437,25 +439,29 @@ export default function ReplyWorkspace({
           <button
             type="button"
             onClick={onOpenQueue}
-            className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-2.5 text-left text-sm shadow-sm ring-1 ring-amber-200/70 backdrop-blur-md transition hover:bg-white"
+            className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-4 py-2.5 text-left text-sm shadow-sm ring-1 ring-amber-200/70 backdrop-blur-md transition hover:bg-white dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-amber-700/50 dark:hover:bg-slate-800"
           >
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-slate-800 dark:text-slate-200">
               수업 중 쌓인 부재중 문의{" "}
-              <strong className="text-amber-600">{pendingQueueCount}건</strong>
+              <strong className="text-amber-600 dark:text-amber-400">
+                {pendingQueueCount}건
+              </strong>
             </span>
-            <span className="font-bold text-[#0F172A]">대기열 열기 →</span>
+            <span className="font-bold text-[#0F172A] dark:text-slate-100">
+              대기열 열기 →
+            </span>
           </button>
         )
       )}
 
       {/* 핵심 2단계 동선: ① 고객 문의 붙여넣기 -> ② 답변 초안 생성 */}
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md">
+      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#10B981] text-xs font-extrabold text-white shadow-2xs">
               1
             </span>
-            <h2 className="text-base font-extrabold text-[#0F172A]">
+            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               고객 문의 붙여넣기
             </h2>
           </div>
@@ -464,7 +470,7 @@ export default function ReplyWorkspace({
             <button
               type="button"
               onClick={handleClipboardPaste}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100"
+              className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#0F172A] transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
             >
               <ClipboardPaste className="h-3.5 w-3.5 text-[#10B981]" />
               📋 붙여넣기
@@ -474,20 +480,20 @@ export default function ReplyWorkspace({
               <button
                 type="button"
                 onClick={() => setSampleMenuOpen((v) => !v)}
-                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
               >
                 예시 문의 넣기
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
 
               {sampleMenuOpen && (
-                <div className="absolute right-0 z-20 mt-1.5 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl">
+                <div className="absolute right-0 z-20 mt-1.5 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800">
                   {sampleInquiries.map((s) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => handleSelectSample(s)}
-                      className="block w-full px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-[#0F172A]"
+                      className="block w-full px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-[#0F172A] dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
                     >
                       {s.label}
                     </button>
@@ -499,7 +505,7 @@ export default function ReplyWorkspace({
         </div>
 
         {pasteFeedback && (
-          <p className="mt-2 text-xs font-medium text-slate-600">
+          <p className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-300">
             {pasteFeedback}
           </p>
         )}
@@ -509,11 +515,11 @@ export default function ReplyWorkspace({
           onChange={(e) => setRawInquiry(e.target.value)}
           rows={5}
           placeholder="카카오톡·네이버 톡톡에서 받은 고객 문의를 그대로 붙여넣으세요. 상담 단계는 AI가 자동으로 파악합니다."
-          className="mt-3 w-full rounded-2xl border border-slate-300 bg-[#F8FAFC] p-4 text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
+          className="mt-3 w-full rounded-2xl border border-slate-300 bg-[#F8FAFC] p-4 text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10 dark:border-slate-600 dark:bg-slate-900/75 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#10B981] dark:focus:bg-slate-900"
         />
 
         {rawInquiry.trim() && (
-          <div className="mt-2 flex items-center justify-end text-xs font-semibold text-slate-500">
+          <div className="mt-2 flex items-center justify-end text-xs font-semibold text-slate-500 dark:text-slate-400">
             <Timer className="mr-1 h-3.5 w-3.5 text-[#10B981]" />
             응대 시간 측정 중 ({elapsedSeconds}초)
           </div>
@@ -521,15 +527,15 @@ export default function ReplyWorkspace({
 
         {/* 실시간 개인정보 감지 경고 배너 & 원클릭 가리기 */}
         {piiResult.totalCount > 0 && (
-          <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3.5">
-            <div className="flex items-start gap-2 text-sm font-bold text-amber-950">
+          <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 dark:border-amber-700/70 dark:bg-amber-950/60">
+            <div className="flex items-start gap-2 text-sm font-bold text-amber-950 dark:text-amber-200">
               <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
               <span>
                 개인정보 {piiResult.totalCount}건 감지됨 (
                 {piiResult.matches.map((m) => m.label).join(", ")})
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-amber-900">
+            <p className="mt-1 text-xs leading-relaxed text-amber-900 dark:text-amber-300">
               AI 전송 전 자동 비식별화되며, 아래 버튼을 누르면 입력창에서도 바로 가릴 수 있습니다.
             </p>
             <button
@@ -544,11 +550,11 @@ export default function ReplyWorkspace({
         )}
 
         {/* 접이식 세부 말투·단계 변경 토글 (기본 숨김) */}
-        <div className="mt-3 border-t border-slate-100 pt-3">
+        <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-700">
           <button
             type="button"
             onClick={() => setShowAdvancedOptions((v) => !v)}
-            className="flex w-full items-center justify-between text-xs font-bold text-slate-500 hover:text-[#0F172A]"
+            className="flex w-full items-center justify-between text-xs font-bold text-slate-500 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
           >
             <span>
               세부 말투·단계 변경{" "}
@@ -564,9 +570,9 @@ export default function ReplyWorkspace({
           </button>
 
           {showAdvancedOptions && (
-            <div className="mt-3 space-y-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+            <div className="mt-3 space-y-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 dark:border-slate-700 dark:bg-slate-900/70">
               <div>
-                <div className="mb-1.5 text-xs font-bold text-slate-700">
+                <div className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
                   상담 단계 직접 지정
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -575,8 +581,8 @@ export default function ReplyWorkspace({
                     onClick={() => setStageOverride("auto")}
                     className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${
                       stageOverride === "auto"
-                        ? "bg-[#0F172A] text-white"
-                        : "border border-slate-200 bg-white text-slate-600"
+                        ? "bg-[#0F172A] text-white dark:bg-[#10B981]"
+                        : "border border-slate-200 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     }`}
                   >
                     자동 판별
@@ -588,8 +594,8 @@ export default function ReplyWorkspace({
                       onClick={() => setStageOverride(st)}
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${
                         stageOverride === st
-                          ? "bg-[#0F172A] text-white"
-                          : "border border-slate-200 bg-white text-slate-600"
+                          ? "bg-[#0F172A] text-white dark:bg-[#10B981]"
+                          : "border border-slate-200 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
                       }`}
                     >
                       {st}
@@ -599,7 +605,7 @@ export default function ReplyWorkspace({
               </div>
 
               <div>
-                <div className="mb-1.5 text-xs font-bold text-slate-700">
+                <div className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
                   답변 말투
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -610,8 +616,8 @@ export default function ReplyWorkspace({
                       onClick={() => setTonePreset(tp)}
                       className={`rounded-lg px-2 py-2 text-xs font-bold ${
                         tonePreset === tp
-                          ? "bg-[#0F172A] text-white"
-                          : "border border-slate-200 bg-white text-slate-600"
+                          ? "bg-[#0F172A] text-white dark:bg-[#10B981]"
+                          : "border border-slate-200 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
                       }`}
                     >
                       {TONE_LABELS[tp]}
@@ -621,7 +627,7 @@ export default function ReplyWorkspace({
               </div>
 
               <div>
-                <div className="mb-1.5 text-xs font-bold text-slate-700">
+                <div className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
                   유입 채널
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -632,8 +638,8 @@ export default function ReplyWorkspace({
                       onClick={() => setChannel(ch)}
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-bold ${
                         channel === ch
-                          ? "bg-slate-800 text-white"
-                          : "border border-slate-200 bg-white text-slate-600"
+                          ? "bg-slate-800 text-white dark:bg-[#10B981]"
+                          : "border border-slate-200 bg-white text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300"
                       }`}
                     >
                       {ch}
@@ -643,7 +649,7 @@ export default function ReplyWorkspace({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   트레이너 가능 시간 · 메모
                 </label>
                 <input
@@ -651,7 +657,7 @@ export default function ReplyWorkspace({
                   value={trainerMemo}
                   onChange={(e) => setTrainerMemo(e.target.value)}
                   placeholder="예: 목요일 저녁 8시, 토요일 오전 11시 체험 가능"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
                 />
               </div>
             </div>
@@ -689,7 +695,7 @@ export default function ReplyWorkspace({
       {hasGeneratedReply && (
         <section
           ref={replySectionRef}
-          className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md"
+          className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60"
         >
           {/* 상단 안전 신호등 배지 + 자동 판별된 상담 단계 태그 */}
           {trafficLight && (
@@ -702,7 +708,7 @@ export default function ReplyWorkspace({
                 <span className="text-base font-extrabold">
                   {trafficLight.emoji} {trafficLight.label}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200 dark:bg-slate-900/80 dark:text-slate-100 dark:ring-slate-700">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
                   {detectedStage}
                 </span>
@@ -715,7 +721,7 @@ export default function ReplyWorkspace({
                   {secondarySignals.map((sig) => (
                     <span
                       key={sig.label}
-                      className="rounded-lg bg-white/90 px-2.5 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-300"
+                      className="rounded-lg bg-white/90 px-2.5 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-300 dark:bg-slate-900/80 dark:text-amber-200 dark:ring-amber-700"
                     >
                       {sig.emoji} {sig.label}
                     </span>
@@ -726,7 +732,7 @@ export default function ReplyWorkspace({
           )}
 
           {auditWarnings.length > 0 && (
-            <div className="mt-2.5 space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-900">
+            <div className="mt-2.5 space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200">
               {auditWarnings.map((w) => (
                 <div key={w} className="flex items-start gap-1.5">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
@@ -738,14 +744,14 @@ export default function ReplyWorkspace({
 
           {/* 상세 / 10초 요약 전환 & 수정률 */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex rounded-xl bg-slate-100 p-1 text-sm">
+            <div className="flex rounded-xl bg-slate-100 p-1 text-sm dark:bg-slate-900/70">
               <button
                 type="button"
                 onClick={() => handleSwitchMode("full")}
                 className={`rounded-lg px-3 py-1.5 font-bold transition ${
                   replyMode === "full"
-                    ? "bg-white text-[#0F172A] shadow-2xs"
-                    : "text-slate-500"
+                    ? "bg-white text-[#0F172A] shadow-2xs dark:bg-slate-700 dark:text-white"
+                    : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 상세 답변
@@ -755,14 +761,14 @@ export default function ReplyWorkspace({
                 onClick={() => handleSwitchMode("short")}
                 className={`rounded-lg px-3 py-1.5 font-bold transition ${
                   replyMode === "short"
-                    ? "bg-white text-[#0F172A] shadow-2xs"
-                    : "text-slate-500"
+                    ? "bg-white text-[#0F172A] shadow-2xs dark:bg-slate-700 dark:text-white"
+                    : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 10초 요약
               </button>
             </div>
-            <span className="text-sm font-semibold text-slate-600">
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
               AI 원본 대비 수정률{" "}
               <strong
                 className={
@@ -779,7 +785,7 @@ export default function ReplyWorkspace({
               {checkPoints.map((cp) => (
                 <span
                   key={cp}
-                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800"
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200"
                 >
                   <Check className="h-3.5 w-3.5 text-[#10B981]" />
                   {cp}
@@ -792,11 +798,11 @@ export default function ReplyWorkspace({
             value={editedReply}
             onChange={(e) => setEditedReply(e.target.value)}
             rows={9}
-            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none focus:ring-2 focus:ring-[#10B981]/20"
+            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none focus:ring-2 focus:ring-[#10B981]/20 dark:border-slate-600 dark:bg-slate-900/80 dark:text-slate-100"
           />
 
           {copiedBanner && (
-            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-900">
+            <div className="mt-3 flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/70 dark:text-emerald-200">
               <CheckCircle2 className="h-5 w-5 shrink-0 text-[#10B981]" />
               <span>
                 카톡용 복사 완료! (AI 원본 대비 수정률 {copiedBanner.editRate}% · 기존 수기 4분 대비{" "}
@@ -809,7 +815,7 @@ export default function ReplyWorkspace({
 
       {/* 하단 고정 엄지 영역 (Bottom Thumb Zone) */}
       {hasGeneratedReply && (
-        <div className="fixed inset-x-0 bottom-[68px] z-30 border-t border-slate-200/60 bg-white/85 px-4 py-2.5 backdrop-blur-md">
+        <div className="fixed inset-x-0 bottom-[68px] z-30 border-t border-slate-200/60 bg-white/85 px-4 py-2.5 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/85">
           <div className="mx-auto max-w-lg">
             <button
               type="button"

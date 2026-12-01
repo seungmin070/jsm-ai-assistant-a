@@ -134,17 +134,17 @@ export default function PhoneLiveDemo() {
     <div ref={containerRef} className="relative mx-auto w-full max-w-[440px]">
       {/* 상단 토글: [라이브 시연 / 실제 녹화 영상] */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-1 shadow-2xs">
+        <div className="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-1 shadow-2xs dark:border-slate-700 dark:bg-slate-800">
           <button
             type="button"
             onClick={() => setViewMode("live")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
               viewMode === "live"
-                ? "bg-[#0F172A] text-white"
-                : "text-slate-600 hover:text-[#0F172A]"
+                ? "bg-[#0F172A] text-white dark:bg-[#10B981]"
+                : "text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#10B981] dark:text-white" />
             라이브 시연
           </button>
           <button
@@ -155,8 +155,8 @@ export default function PhoneLiveDemo() {
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
               viewMode === "video"
-                ? "bg-[#0F172A] text-white"
-                : "text-slate-600 hover:text-[#0F172A]"
+                ? "bg-[#0F172A] text-white dark:bg-[#10B981]"
+                : "text-slate-600 hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             <Film className="h-3.5 w-3.5 text-[#38BDF8]" />
@@ -168,7 +168,7 @@ export default function PhoneLiveDemo() {
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-bold text-[#0F172A] shadow-2xs hover:bg-slate-50"
+            className="inline-flex items-center gap-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-bold text-[#0F172A] shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             {isPlaying ? (
               <>
@@ -197,8 +197,8 @@ export default function PhoneLiveDemo() {
                 onClick={() => handleSelectScenario(idx)}
                 className={`rounded-xl border px-2 py-2 text-[11px] font-extrabold leading-tight transition ${
                   active
-                    ? "border-[#0F172A] bg-[#0F172A] text-white shadow-xs"
-                    : "border-[#E5E7EB] bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-[#0F172A] bg-[#0F172A] text-white shadow-xs dark:border-emerald-500 dark:bg-[#10B981]"
+                    : "border-[#E5E7EB] bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700"
                 }`}
               >
                 {sc.tabLabel}
@@ -218,7 +218,7 @@ export default function PhoneLiveDemo() {
             repeat: inView ? Infinity : 0,
             ease: "easeInOut",
           }}
-          className="absolute -left-2 top-10 z-30 hidden rounded-2xl border border-emerald-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg sm:block md:-left-10"
+          className="absolute -left-2 top-10 z-30 hidden rounded-2xl border border-emerald-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg dark:border-emerald-700/70 dark:bg-slate-800/95 dark:text-slate-100 sm:block md:-left-10"
         >
           <span className="text-[#10B981]">⏱️</span> 응대 시간 4분 → 18초 단축
         </motion.div>
@@ -232,7 +232,7 @@ export default function PhoneLiveDemo() {
             ease: "easeInOut",
             delay: 0.7,
           }}
-          className="absolute -right-2 top-36 z-30 hidden rounded-2xl border border-amber-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg sm:block md:-right-10"
+          className="absolute -right-2 top-36 z-30 hidden rounded-2xl border border-amber-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg dark:border-amber-700/70 dark:bg-slate-800/95 dark:text-slate-100 sm:block md:-right-10"
         >
           <span className="text-[#FBBF24]">🛡️</span> 미등록 지인 할인 자동 차단
         </motion.div>
@@ -246,13 +246,13 @@ export default function PhoneLiveDemo() {
             ease: "easeInOut",
             delay: 1.2,
           }}
-          className="absolute -left-2 bottom-20 z-30 hidden rounded-2xl border border-sky-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg sm:block md:-left-8"
+          className="absolute -left-2 bottom-20 z-30 hidden rounded-2xl border border-sky-200 bg-white/95 px-3 py-2 text-xs font-extrabold text-[#0F172A] shadow-lg dark:border-sky-700/70 dark:bg-slate-800/95 dark:text-slate-100 sm:block md:-left-8"
         >
           <span className="text-[#38BDF8]">🔒</span> 고객 연락처 자동 가림 처리
         </motion.div>
 
         {/* 아이폰 프레임 */}
-        <div className="relative w-full max-w-[332px] overflow-hidden rounded-[44px] border-[9px] border-[#0F172A] bg-[#0F172A] shadow-2xl">
+        <div className="relative w-full max-w-[332px] overflow-hidden rounded-[44px] border-[9px] border-[#0F172A] bg-[#0F172A] shadow-2xl dark:border-slate-700">
           {/* 다이나믹 아일랜드 */}
           <div className="relative z-20 flex items-center justify-between bg-[#BACEE0] px-5 pb-2 pt-3 text-[11px] font-bold text-[#0F172A]">
             <span>9:41</span>

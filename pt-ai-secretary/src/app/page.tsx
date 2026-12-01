@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import LandingPlayground from "@/components/LandingPlayground";
 import PhoneLiveDemo from "@/components/PhoneLiveDemo";
+import { ThemeToggleButton } from "@/components/ThemeProvider";
 import {
   MascotMiniBadge,
   MascotS,
@@ -34,28 +35,32 @@ const CORE_BENEFITS = [
     title: "응대 시간 90% 단축",
     desc: "건당 4분 걸리던 답장 작성을 20초로 단축",
     icon: Clock,
-    badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    badgeClass:
+      "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-700/70",
   },
   {
     num: "02",
     title: "미등록 할인·가격 추측 0%",
     desc: "없는 혜택은 지어내지 않고 '[담당자 확인 필요]'로 안전 방어",
     icon: ShieldAlert,
-    badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+    badgeClass:
+      "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700/70",
   },
   {
     num: "03",
     title: "통증·의료 처방 자동 차단",
     desc: "디스크·재활 문의는 무리한 운동 처방을 막고 대면 상담 유도",
     icon: Stethoscope,
-    badgeClass: "bg-rose-50 text-rose-900 border-rose-200",
+    badgeClass:
+      "bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-700/70",
   },
   {
     num: "04",
     title: "개인정보 자동 비식별화",
     desc: "이름·전화번호는 입력 즉시 '[성명 제외]', '[연락처 제외]'로 자동 마스킹",
     icon: Lock,
-    badgeClass: "bg-sky-50 text-sky-900 border-sky-200",
+    badgeClass:
+      "bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/70 dark:text-sky-200 dark:border-sky-700/70",
   },
 ];
 
@@ -71,21 +76,24 @@ const MASCOT_CORE_CARDS: Array<{
     roleTag: "Joy · 웜 옐로우 J",
     title: "기분 좋은 첫인상 & 리뷰 자동 답글",
     desc: "수업이 바빠 놓치기 쉬운 네이버 플레이스·카카오맵 회원 후기에 스튜디오의 따뜻한 진심을 담은 맞춤 답글을 제안합니다.",
-    tagClass: "bg-amber-50 text-amber-900 border-amber-200",
+    tagClass:
+      "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700/70",
   },
   {
     variant: "S",
     roleTag: "Safe · 에메랄드 민트 S",
     title: "24시간 예약 응대 & 안전 가드레일",
     desc: "미등록 할인·가격 추측과 통증·의료 처방을 자동으로 막고, 우리 매장 가격표와 환불 규정에 맞춰 빈틈없이 응대합니다.",
-    tagClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    tagClass:
+      "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-700/70",
   },
   {
     variant: "M",
     roleTag: "Mate · 스카이 블루 M",
     title: "인스타·블로그 홍보 & 재등록 안내",
     desc: "수업 만료 회원을 위한 부드러운 재등록 안내 메시지부터 인스타그램·블로그 홍보 글까지 사장님 곁에서 알아서 챙겨드립니다.",
-    tagClass: "bg-sky-50 text-sky-900 border-sky-200",
+    tagClass:
+      "bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/70 dark:text-sky-200 dark:border-sky-700/70",
   },
 ];
 
@@ -139,76 +147,88 @@ const PILOT_REVIEWS = [
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-transparent text-[#0F172A]">
-      {/* 상단 고정 반투명 화이트 글래스 네비게이션 */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div className="relative min-h-screen bg-transparent text-[#0F172A] dark:text-[#F8FAFC]">
+      {/* 상단 고정 반투명 글래스 네비게이션 */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/80 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/80">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-emerald-200 bg-white shadow-2xs">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-emerald-200 bg-white shadow-2xs dark:border-emerald-700/70 dark:bg-slate-800">
               <MascotS size={32} trackEyes={false} />
             </span>
             <div className="leading-tight">
-              <div className="text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
+              <div className="text-base font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
                 J·S·M
               </div>
-              <div className="text-[11px] font-bold tracking-wide text-slate-500">
+              <div className="text-[11px] font-bold tracking-wide text-slate-500 dark:text-slate-400">
                 Joy · Safe · Mate
               </div>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-bold text-slate-600 md:flex">
-            <a href="#benefits" className="transition hover:text-[#0F172A]">
+          <nav className="hidden items-center gap-7 text-sm font-bold text-slate-600 dark:text-slate-300 md:flex">
+            <a
+              href="#benefits"
+              className="transition hover:text-[#0F172A] dark:hover:text-white"
+            >
               도입 장점
             </a>
-            <a href="#playground" className="transition hover:text-[#0F172A]">
+            <a
+              href="#playground"
+              className="transition hover:text-[#0F172A] dark:hover:text-white"
+            >
               맛보기 체험
             </a>
             <a
               href="#how-it-works"
-              className="transition hover:text-[#0F172A]"
+              className="transition hover:text-[#0F172A] dark:hover:text-white"
             >
               사용법
             </a>
-            <a href="#reviews" className="transition hover:text-[#0F172A]">
+            <a
+              href="#reviews"
+              className="transition hover:text-[#0F172A] dark:hover:text-white"
+            >
               후기
             </a>
           </nav>
 
-          <Link
-            href="/workspace"
-            className="group relative inline-flex min-h-[44px] items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-[#10B981] px-4 py-2 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-600"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-            />
-            <span className="relative z-10 inline-flex items-center gap-1.5">
-              상담 비서 실행하기
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggleButton />
+            <Link
+              href="/workspace"
+              className="group relative inline-flex min-h-[44px] items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-[#10B981] px-4 py-2 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-600"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+              <span className="relative z-10 inline-flex items-center gap-1.5">
+                상담 비서 실행하기
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
         </div>
       </header>
 
-      {/* ① 히어로 섹션 (J·S·M 라이브 배경화면 위 자연스럽게 배치) */}
-      <section className="relative border-b border-slate-200/60 bg-transparent">
+      {/* ① 히어로 섹션 */}
+      <section className="relative border-b border-slate-200/60 bg-transparent dark:border-slate-800/80">
         <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-16">
           {/* 좌측: 카피 + CTA 버튼 + J·S·M 3인조 */}
           <div className="text-center lg:col-span-6 lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] shadow-xs ring-1 ring-slate-200/60 backdrop-blur-md sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] shadow-xs ring-1 ring-slate-200/60 backdrop-blur-md dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:ring-slate-700 sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-[#10B981]" />
               AI 매장 운영 파트너 · J·S·M (Joy · Safe · Mate)
             </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#0F172A] sm:text-5xl sm:leading-[1.18]">
+            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-5xl sm:leading-[1.18]">
               원장님이 수업에 집중하는 동안,{" "}
               <span className="text-[#10B981]">
                 Joy · Safe · Mate가 매장을 지킵니다
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg lg:mx-0">
               기분 좋은 응대(Joy), 빈틈없는 규정 방어(Safe), 알아서 챙기는
               홍보(Mate)까지—사장님 곁의 3인 1조 AI 운영 비서
             </p>
@@ -224,7 +244,7 @@ export default function LandingPage() {
 
               <Link
                 href="/workspace?tab=setup"
-                className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-white/80 bg-white/85 px-7 py-3.5 text-base font-bold text-[#0F172A] shadow-sm ring-1 ring-slate-200/70 backdrop-blur-md transition hover:bg-white sm:w-auto"
+                className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl border border-white/80 bg-white/85 px-7 py-3.5 text-base font-bold text-[#0F172A] shadow-sm ring-1 ring-slate-200/70 backdrop-blur-md transition hover:bg-white dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800 sm:w-auto"
               >
                 우리 매장 간편 등록하기
               </Link>
@@ -240,19 +260,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ② 한눈에 보는 도입 장점 (Before vs After 비교 & 4대 이점 & 3대 기능 카드) */}
+      {/* ② 한눈에 보는 도입 장점 */}
       <section
         id="benefits"
         className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
       >
         <ScrollReveal className="text-center">
-          <span className="inline-flex items-center rounded-full border border-white/80 bg-white/85 px-3.5 py-1 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200/60 backdrop-blur-md">
+          <span className="inline-flex items-center rounded-full border border-white/80 bg-white/85 px-3.5 py-1 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200/60 backdrop-blur-md dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:ring-slate-700">
             WHY J·S·M
           </span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
             기존 수기 응대·일반 챗GPT와 무엇이 다를까요?
           </h2>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
             소상공인 스튜디오의 실제 위험 요소를 막고 응대 시간을 획기적으로 줄여줍니다.
           </p>
         </ScrollReveal>
@@ -260,37 +280,37 @@ export default function LandingPage() {
         {/* Before vs After 대비 카드 */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           <ScrollReveal delay={0.05}>
-            <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md sm:p-8">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700">
+            <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60 sm:p-8">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
                 BEFORE · 기존 카톡 수기 응대 · 일반 챗GPT
               </div>
-              <ul className="mt-5 space-y-3.5 text-sm font-medium text-slate-700 sm:text-base">
+              <ul className="mt-5 space-y-3.5 text-sm font-medium text-slate-700 dark:text-slate-300 sm:text-base">
                 <li className="flex items-start gap-2.5">
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
                   <span>
                     수업 끝나고 밤마다 카톡·DM 일일이 타이핑 (건당 평균{" "}
-                    <strong>4분</strong> 소요)
+                    <strong className="dark:text-white">4분</strong> 소요)
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
                   <span>
                     일반 챗GPT는 없는 지인할인·임의 가격을 그럴듯하게 지어내는{" "}
-                    <strong>오안내 위험</strong>
+                    <strong className="dark:text-white">오안내 위험</strong>
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
                   <span>
                     허리 디스크·통증 문의에 위험한 운동 처방을 내릴 수 있는{" "}
-                    <strong>법적·안전 리스크</strong>
+                    <strong className="dark:text-white">법적·안전 리스크</strong>
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
                   <span>
                     고객 실명·전화번호가 그대로 외부 AI에 전송되는{" "}
-                    <strong>개인정보 노출 우려</strong>
+                    <strong className="dark:text-white">개인정보 노출 우려</strong>
                   </span>
                 </li>
               </ul>
@@ -298,11 +318,11 @@ export default function LandingPage() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.1}>
-            <div className="h-full rounded-3xl border-2 border-[#10B981]/80 bg-white/90 p-6 shadow-md ring-1 ring-emerald-200/50 backdrop-blur-md sm:p-8">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+            <div className="h-full rounded-3xl border-2 border-[#10B981]/80 bg-white/90 p-6 shadow-md ring-1 ring-emerald-200/50 backdrop-blur-md dark:border-emerald-500/70 dark:bg-slate-800/85 dark:ring-emerald-800/50 sm:p-8">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-200">
                 AFTER · J·S·M 도입 후
               </div>
-              <ul className="mt-5 space-y-3.5 text-sm font-semibold text-[#0F172A] sm:text-base">
+              <ul className="mt-5 space-y-3.5 text-sm font-semibold text-[#0F172A] dark:text-slate-100 sm:text-base">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]" />
                   <span>
@@ -314,7 +334,7 @@ export default function LandingPage() {
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]" />
                   <span>
                     미등록 할인·가격 문의는 추측 0%,{" "}
-                    <strong className="text-amber-700">
+                    <strong className="text-amber-700 dark:text-amber-300">
                       [담당자 확인 필요]
                     </strong>
                     로 안전 방어
@@ -345,7 +365,7 @@ export default function LandingPage() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.num} delay={0.04 * (idx + 1)}>
-                <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-5 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95">
+                <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-5 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95 dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60 dark:hover:bg-slate-800">
                   <div className="flex items-center justify-between">
                     <span
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border ${item.badgeClass}`}
@@ -356,10 +376,10 @@ export default function LandingPage() {
                       {item.num}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-extrabold text-[#0F172A]">
+                  <h3 className="mt-4 text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {item.desc}
                   </p>
                 </div>
@@ -368,11 +388,11 @@ export default function LandingPage() {
           })}
         </div>
 
-        {/* J · S · M 3대 핵심 기능 카드 (차분한 글래스 카드 내부 배지) */}
+        {/* J · S · M 3대 핵심 기능 카드 */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {MASCOT_CORE_CARDS.map((card, idx) => (
             <ScrollReveal key={card.variant} delay={0.06 * (idx + 1)}>
-              <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95">
+              <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95 dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60 dark:hover:bg-slate-800">
                 <div className="flex items-center justify-between gap-2">
                   <MascotMiniBadge variant={card.variant} />
                   <span
@@ -381,10 +401,10 @@ export default function LandingPage() {
                     {card.roleTag}
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-extrabold text-[#0F172A]">
+                <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {card.desc}
                 </p>
               </div>
@@ -396,19 +416,19 @@ export default function LandingPage() {
       {/* ③ 홈페이지 내 '3초 맛보기 체험존' */}
       <section
         id="playground"
-        className="relative z-10 border-y border-slate-200/60 bg-transparent"
+        className="relative z-10 border-y border-slate-200/60 bg-transparent dark:border-slate-800/80"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <ScrollReveal className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-extrabold text-[#10B981] shadow-2xs ring-1 ring-emerald-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-extrabold text-[#10B981] shadow-2xs ring-1 ring-emerald-200 dark:bg-slate-800 dark:ring-emerald-700/70">
               <Sparkles className="h-3.5 w-3.5" />
               3초 맛보기 체험존
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
               로그인·매장 등록 없이 바로 눌러보세요
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              가상 매장(핏밸런스 PT 스튜디오) 기준으로 Safe(S) 비서가 규정을 스캔한 뒤 답변을 실시간 타이핑해 보여줍니다.
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+              PT 스튜디오와 음식점·주점 업종을 전환하며 Safe(S) 비서의 규정 스캔과 실시간 타이핑을 체험해 보세요.
             </p>
           </ScrollReveal>
 
@@ -424,10 +444,10 @@ export default function LandingPage() {
         className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
       >
         <ScrollReveal className="text-center">
-          <span className="inline-flex items-center rounded-full border border-white/80 bg-white/85 px-3.5 py-1 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200/60">
+          <span className="inline-flex items-center rounded-full border border-white/80 bg-white/85 px-3.5 py-1 text-xs font-extrabold text-[#0F172A] ring-1 ring-slate-200/60 dark:border-slate-700 dark:bg-slate-800/85 dark:text-slate-100 dark:ring-slate-700">
             HOW IT WORKS
           </span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
             별도 매뉴얼 없이 3단계로 바로 씁니다
           </h2>
         </ScrollReveal>
@@ -437,22 +457,22 @@ export default function LandingPage() {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.step} delay={0.06 * (idx + 1)}>
-                <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95">
+                <div className="h-full rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95 dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60 dark:hover:bg-slate-800">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-xl bg-[#0F172A] px-3 py-1 text-xs font-extrabold text-white">
+                    <span className="rounded-xl bg-[#0F172A] px-3 py-1 text-xs font-extrabold text-white dark:bg-[#10B981]">
                       {item.step}
                     </span>
                     <span className="text-xs font-bold text-[#10B981]">
                       {item.badge}
                     </span>
                   </div>
-                  <div className="mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-[#10B981]">
+                  <div className="mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-[#10B981] dark:bg-emerald-950/70">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold leading-snug text-[#0F172A]">
+                  <h3 className="mt-4 text-lg font-extrabold leading-snug text-[#0F172A] dark:text-[#F8FAFC]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {item.desc}
                   </p>
                 </div>
@@ -465,22 +485,22 @@ export default function LandingPage() {
       {/* ⑤ 현장 파일럿 리뷰 & 도입 효과 섹션 */}
       <section
         id="reviews"
-        className="relative z-10 border-t border-slate-200/60 bg-transparent"
+        className="relative z-10 border-t border-slate-200/60 bg-transparent dark:border-slate-800/80"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <ScrollReveal className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50/90 px-3.5 py-1 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50/90 px-3.5 py-1 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-200 dark:ring-emerald-700/70">
               <TrendingUp className="h-3.5 w-3.5 text-[#10B981]" />
               현장 파일럿 실증 성과
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
               이미 현장에서 검증된 응대 시간 단축 효과
             </h2>
           </ScrollReveal>
 
           {/* 숫자 카운트업 성과 배너 */}
           <ScrollReveal delay={0.06} className="mt-10">
-            <div className="grid grid-cols-1 gap-4 rounded-3xl bg-[#0F172A] p-6 text-white shadow-xl sm:grid-cols-3 sm:p-8">
+            <div className="grid grid-cols-1 gap-4 rounded-3xl bg-[#0F172A] p-6 text-white shadow-xl dark:border dark:border-slate-700 dark:bg-slate-800/90 sm:grid-cols-3 sm:p-8">
               <div className="border-b border-white/15 pb-4 text-center sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
                 <div className="text-xs font-bold text-slate-300">
                   시간 절감
@@ -523,17 +543,17 @@ export default function LandingPage() {
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {PILOT_REVIEWS.map((review, idx) => (
               <ScrollReveal key={review.studio} delay={0.06 * (idx + 1)}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95">
+                <div className="flex h-full flex-col justify-between rounded-3xl border border-white/80 bg-white/85 p-6 shadow-sm ring-1 ring-slate-200/60 backdrop-blur-md transition hover:bg-white/95 dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60 dark:hover:bg-slate-800">
                   <div>
-                    <span className="inline-block rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-800">
+                    <span className="inline-block rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200">
                       {review.focus}
                     </span>
-                    <p className="mt-3 text-base font-medium leading-relaxed text-slate-800">
+                    <p className="mt-3 text-base font-medium leading-relaxed text-slate-800 dark:text-slate-200">
                       &ldquo;{review.quote}&rdquo;
                     </p>
                   </div>
-                  <div className="mt-5 border-t border-slate-100 pt-4">
-                    <div className="text-sm font-extrabold text-[#0F172A]">
+                  <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-700">
+                    <div className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                       {review.author}
                     </div>
                     <div className="text-xs font-semibold text-[#10B981]">
@@ -547,8 +567,8 @@ export default function LandingPage() {
 
           {/* 하단 CTA */}
           <ScrollReveal delay={0.08} className="mt-12">
-            <div className="rounded-3xl border border-white/80 bg-white/90 px-6 py-10 text-center shadow-lg ring-1 ring-slate-200/60 backdrop-blur-md sm:px-12">
-              <h3 className="text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+            <div className="rounded-3xl border border-white/80 bg-white/90 px-6 py-10 text-center shadow-lg ring-1 ring-slate-200/60 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/85 dark:ring-slate-700 sm:px-12">
+              <h3 className="text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] sm:text-3xl">
                 지금 우리 스튜디오 전용 J·S·M 운영 비서를 시작해 보세요
               </h3>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -561,7 +581,7 @@ export default function LandingPage() {
                 </ShimmerLink>
                 <Link
                   href="/workspace?tab=setup"
-                  className="inline-flex min-h-[54px] w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-7 py-3 text-base font-bold text-[#0F172A] transition hover:bg-slate-50 sm:w-auto"
+                  className="inline-flex min-h-[54px] w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-7 py-3 text-base font-bold text-[#0F172A] transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 sm:w-auto"
                 >
                   1분 만에 우리 매장 등록하기
                 </Link>
@@ -571,13 +591,13 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 푸터: 브랜드 스토리 */}
-      <footer className="relative z-10 border-t border-slate-200/60 bg-white/70 px-4 py-10 text-center backdrop-blur-md">
-        <p className="text-sm font-extrabold text-[#0F172A]">
+      {/* 푸터 */}
+      <footer className="relative z-10 border-t border-slate-200/60 bg-white/70 px-4 py-10 text-center backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/75">
+        <p className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
           J·S·M (Joy · Safe · Mate) — 창업자의 이니셜을 걸고 사장님의 매장을
           지키는 3인 1조 AI 운영 파트너
         </p>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
           © {new Date().getFullYear()} J·S·M PT 운영 비서 · 1인 PT·필라테스 스튜디오 전용 AI 솔루션
         </p>
       </footer>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
@@ -9,12 +11,18 @@ html {
   --foreground: #0f172a;
 }
 
+html.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* 60fps 순수 CSS GPU 합성 기반 Ambient Living Wallpaper 유영 애니메이션 */

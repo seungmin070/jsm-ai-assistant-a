@@ -506,16 +506,16 @@ export function MascotTrioStage({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* 부드러운 곡선 클레이 스테이지 */}
-      <div className="relative -mt-3 h-6 w-64 rounded-[100%] border border-[#E5E7EB] bg-gradient-to-b from-white to-slate-100 shadow-xs sm:w-72" />
+      <div className="relative -mt-3 h-6 w-64 rounded-[100%] border border-[#E5E7EB] bg-gradient-to-b from-white to-slate-100 shadow-xs dark:border-slate-700 dark:from-slate-700 dark:to-slate-800 sm:w-72" />
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold text-slate-600 lg:justify-start">
-        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-amber-900">
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300 lg:justify-start">
+        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/70 dark:text-amber-200">
           J · Joy (리뷰)
         </span>
-        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-900">
+        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/70 dark:text-emerald-200">
           S · Safe (예약·가드레일)
         </span>
-        <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-sky-900">
+        <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-sky-900 dark:border-sky-700/70 dark:bg-sky-950/70 dark:text-sky-200">
           M · Mate (홍보·재등록)
         </span>
       </div>
@@ -529,10 +529,10 @@ export function MascotTrioStage({ compact = false }: { compact?: boolean }) {
 export function MascotMiniBadge({ variant }: { variant: "S" | "J" | "M" }) {
   const bg =
     variant === "S"
-      ? "bg-emerald-50 border-emerald-200"
+      ? "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/60 dark:border-emerald-700/70"
       : variant === "J"
-        ? "bg-amber-50 border-amber-200"
-        : "bg-sky-50 border-sky-200";
+        ? "bg-amber-50 border-amber-200 dark:bg-amber-950/60 dark:border-amber-700/70"
+        : "bg-sky-50 border-sky-200 dark:bg-sky-950/60 dark:border-sky-700/70";
 
   return (
     <span

@@ -101,16 +101,16 @@ export default function MatePromoTab({
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md">
+      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 dark:border-sky-700/70 dark:bg-sky-950/60">
             <MascotM size={30} trackEyes={false} />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-[#0F172A]">
+            <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               💙 Mate · SNS 홍보 작성
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               오늘의 키워드만 입력하면 3초 만에 인스타·네이버 플레이스 공지 글을 완성합니다.
             </p>
           </div>
@@ -126,7 +126,7 @@ export default function MatePromoTab({
               className={`min-h-[42px] rounded-xl text-xs font-extrabold transition ${
                 promoChannel === ch
                   ? "bg-[#38BDF8] text-[#0F172A] shadow-xs"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               {ch}
@@ -144,7 +144,7 @@ export default function MatePromoTab({
                 setKeyword(chip);
                 setCopied(false);
               }}
-              className="rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-1.5 text-xs font-bold text-sky-900 hover:bg-sky-100"
+              className="rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-1.5 text-xs font-bold text-sky-900 hover:bg-sky-100 dark:border-sky-700/70 dark:bg-sky-950/60 dark:text-sky-200 dark:hover:bg-sky-900/60"
             >
               # {chip}
             </button>
@@ -156,11 +156,11 @@ export default function MatePromoTab({
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="오늘의 키워드 (예: 비 오는 날 막걸리·전 / 신규 회원 체험 이벤트)"
-          className="mt-3 min-h-[50px] w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#38BDF8] focus:bg-white focus:outline-none"
+          className="mt-3 min-h-[50px] w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#38BDF8] focus:bg-white focus:outline-none dark:border-slate-600 dark:bg-slate-900/75 dark:text-slate-100 dark:placeholder:text-slate-500"
         />
 
         {errorMsg && (
-          <div className="mt-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+          <div className="mt-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
             {errorMsg}
           </div>
         )}
@@ -186,9 +186,9 @@ export default function MatePromoTab({
       </section>
 
       {postText && (
-        <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-sky-200/60 backdrop-blur-md">
+        <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-sky-200/60 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-sky-700/50">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-extrabold text-[#0F172A]">
+            <span className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               {promoChannel} 홍보 초안
             </span>
           </div>
@@ -197,7 +197,7 @@ export default function MatePromoTab({
             value={postText}
             onChange={(e) => setPostText(e.target.value)}
             rows={8}
-            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none"
+            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none dark:border-slate-600 dark:bg-slate-900/80 dark:text-slate-100"
           />
 
           {hashtags.length > 0 && (
@@ -205,7 +205,7 @@ export default function MatePromoTab({
               {hashtags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-800"
+                  className="rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-800 dark:bg-sky-950/70 dark:text-sky-200"
                 >
                   {tag}
                 </span>

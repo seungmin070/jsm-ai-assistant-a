@@ -82,9 +82,11 @@ export interface StoreRepository {
   saveQueue(items: QueueItem[]): void;
   getQaLogs(): QaLogEntry[];
   addQaLog(entry: QaLogEntry): QaLogEntry[];
+  deleteQaLog(id: string): QaLogEntry[];
   clearQaLogs(): void;
   getSavedMinutes(): number;
   addSavedMinutes(minutes: number): number;
+  setSavedMinutes(minutes: number): number;
 }
 
 const KEYS = {
@@ -304,6 +306,15 @@ class LocalStoreRepository implements StoreRepository {
     return updated;
   }
 
+  deleteQaLog(id: string): QaLogEntry[] {
+    const existing = this.getQaLogs();
+    const updated = existing.filter((item) => item.id !== id);
+    if (isBrowser()) {
+      window.localStorage.setItem(KEYS.QA_LOGS, JSON.stringify(updated));
+    }
+    return updated;
+  }
+
   clearQaLogs(): void {
     if (!isBrowser()) return;
     window.localStorage.setItem(KEYS.QA_LOGS, JSON.stringify([]));
@@ -322,6 +333,14 @@ class LocalStoreRepository implements StoreRepository {
       window.localStorage.setItem(KEYS.SAVED_MINUTES, String(next));
     }
     return next;
+  }
+
+  setSavedMinutes(minutes: number): number {
+    const safe = Math.max(0, Math.round(minutes));
+    if (isBrowser()) {
+      window.localStorage.setItem(KEYS.SAVED_MINUTES, String(safe));
+    }
+    return safe;
   }
 }
 

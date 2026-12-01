@@ -111,17 +111,17 @@ export default function JoyReviewTab({
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md">
+      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-slate-200/50 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-slate-700/60">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-700/70 dark:bg-amber-950/60">
               <MascotJ size={30} trackEyes={false} />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-[#0F172A]">
+              <h2 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
                 💛 Joy · 리뷰 자동 답글
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
                 별점과 고객 리뷰를 넣으면 [{storeProfile.shopName}] 말투로 답글을 써줍니다.
               </p>
             </div>
@@ -143,12 +143,12 @@ export default function JoyReviewTab({
                   className={`h-6 w-6 ${
                     star <= rating
                       ? "fill-[#FBBF24] text-[#FBBF24]"
-                      : "text-slate-300"
+                      : "text-slate-300 dark:text-slate-600"
                   }`}
                 />
               </button>
             ))}
-            <span className="ml-1 text-sm font-extrabold text-[#0F172A]">
+            <span className="ml-1 text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               {rating}점
             </span>
           </div>
@@ -163,7 +163,7 @@ export default function JoyReviewTab({
                   setReviewText(s.text);
                   setCopied(false);
                 }}
-                className="rounded-xl border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100"
+                className="rounded-xl border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200 dark:hover:bg-amber-900/60"
               >
                 {s.label}
               </button>
@@ -176,11 +176,11 @@ export default function JoyReviewTab({
           onChange={(e) => setReviewText(e.target.value)}
           rows={4}
           placeholder="네이버 플레이스·카카오맵·배달앱 고객 리뷰 내용을 그대로 붙여넣으세요..."
-          className="mt-3 w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] p-3.5 text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#FBBF24] focus:bg-white focus:outline-none"
+          className="mt-3 w-full rounded-2xl border border-slate-300 bg-[#FAF9F6] p-3.5 text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#FBBF24] focus:bg-white focus:outline-none dark:border-slate-600 dark:bg-slate-900/75 dark:text-slate-100 dark:placeholder:text-slate-500"
         />
 
         {errorMsg && (
-          <div className="mt-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+          <div className="mt-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200">
             {errorMsg}
           </div>
         )}
@@ -206,13 +206,13 @@ export default function JoyReviewTab({
       </section>
 
       {reply && (
-        <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-amber-200/60 backdrop-blur-md">
+        <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-sm ring-1 ring-amber-200/60 backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-800/80 dark:ring-amber-700/50">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-extrabold text-[#0F172A]">
+            <span className="text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
               생성된 리뷰 답글 초안
             </span>
             {toneSummary && (
-              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:ring-amber-700/70">
                 {toneSummary}
               </span>
             )}
@@ -222,7 +222,7 @@ export default function JoyReviewTab({
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             rows={6}
-            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none"
+            className="mt-3 w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-base leading-relaxed text-slate-900 focus:border-[#10B981] focus:outline-none dark:border-slate-600 dark:bg-slate-900/80 dark:text-slate-100"
           />
 
           <button

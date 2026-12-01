@@ -17,7 +17,11 @@ import type {
   TonePreset,
 } from "@/lib/storeStorage";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL_CHAIN = [
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-4-argon",
+] as const;
 
 interface GenerateReplyRequest {
   mode?:
@@ -61,12 +65,13 @@ function getApiKey(): string | null {
   return key;
 }
 
-async function callGeminiJson<T>(
+async function callGeminiWithModel<T>(
+  modelName: string,
   apiKey: string,
   systemInstruction: string,
   userPrompt: string
 ): Promise<T> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
 
   const res = await fetch(endpoint, {
     method: "POST",
@@ -93,7 +98,9 @@ async function callGeminiJson<T>(
 
   if (!res.ok) {
     const errBody = await res.text().catch(() => "");
-    throw new Error(`Gemini API HTTP ${res.status}: ${errBody.slice(0, 240)}`);
+    throw new Error(
+      `[${modelName}] HTTP ${res.status}: ${errBody.slice(0, 200)}`
+    );
   }
 
   const data = (await res.json()) as {
@@ -106,7 +113,7 @@ async function callGeminiJson<T>(
 
   const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) {
-    throw new Error("Gemini API 응답 본문이 비어 있습니다.");
+    throw new Error(`[${modelName}] Gemini API 응답 본문이 비어 있습니다.`);
   }
 
   const cleaned = rawText
@@ -116,6 +123,33 @@ async function callGeminiJson<T>(
     .trim();
 
   return JSON.parse(cleaned) as T;
+}
+
+/**
+ * 1순위: gemini-4-hydrogen -> 2순위: gemini-3.8-flash -> 3순위: gemini-4-argon 자동 폴백
+ */
+async function callGeminiJson<T>(
+  apiKey: string,
+  systemInstruction: string,
+  userPrompt: string
+): Promise<{ data: T; usedModel: string }> {
+  let lastError: unknown;
+  for (const modelName of GEMINI_MODEL_CHAIN) {
+    try {
+      const data = await callGeminiWithModel<T>(
+        modelName,
+        apiKey,
+        systemInstruction,
+        userPrompt
+      );
+      return { data, usedModel: modelName };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("모든 Gemini 모델 호출에 실패했습니다.");
 }
 
 function buildSmartFallbackReply(
@@ -557,7 +591,8 @@ function heuristicParseNotice(rawNotice: string): ParsedNoticeResult {
 export async function GET() {
   return NextResponse.json({
     apiKeyConfigured: Boolean(getApiKey()),
-    model: GEMINI_MODEL,
+    model: GEMINI_MODEL_CHAIN[0],
+    fallbackModels: GEMINI_MODEL_CHAIN.slice(1),
   });
 }
 
@@ -579,9 +614,10 @@ export async function POST(req: NextRequest) {
 
       if (apiKey) {
         try {
-          const parsed = await callGeminiJson<ParsedNoticeResult>(
-            apiKey,
-            `당신은 소상공인 매장 공지문 구조화 파서입니다.
+          const { data: parsed, usedModel } =
+            await callGeminiJson<ParsedNoticeResult>(
+              apiKey,
+              `당신은 소상공인 매장 공지문 구조화 파서입니다.
 반드시 JSON 객체만 출력하세요. 원문에 없는 정보는 절대 추측하지 말고 빈 문자열("") 또는 빈 배열([])로 두세요.
 JSON 스키마:
 {
@@ -595,8 +631,8 @@ JSON 스키마:
   "refundPolicy": string,
   "programs": [{ "name": string, "sessionsOrDuration": string, "priceText": string, "notes": string }]
 }`,
-            `다음 매장 공지문에서 정보를 추출하세요:\n\n${rawNotice}`
-          );
+              `다음 매장 공지문에서 정보를 추출하세요:\n\n${rawNotice}`
+            );
 
           const normalizedPrograms: ProgramPrice[] = Array.isArray(
             parsed.programs
@@ -614,6 +650,7 @@ JSON 스키마:
 
           return NextResponse.json({
             usedLiveApi: true,
+            model: usedModel,
             parsed: {
               ...parsed,
               programs: normalizedPrograms,
@@ -655,7 +692,7 @@ JSON 스키마:
 
       if (apiKey && storeProfile) {
         try {
-          const aiRes = await callGeminiJson<{
+          const { data: aiRes } = await callGeminiJson<{
             reply?: string;
             toneSummary?: string;
           }>(
@@ -731,7 +768,7 @@ JSON 스키마: { "reply": string, "toneSummary": string }`,
 
       if (apiKey) {
         try {
-          const aiRes = await callGeminiJson<{
+          const { data: aiRes } = await callGeminiJson<{
             post?: string;
             hashtags?: string[];
           }>(
@@ -813,15 +850,22 @@ JSON 스키마: { "post": string, "hashtags": string[] }`,
       checkPoints: string[];
     };
     let usedLiveApi = false;
+    let activeModelName: string = GEMINI_MODEL_CHAIN[0];
 
     if (apiKey && !inspection.isAmbiguous) {
       try {
         const systemInstruction = `당신은 소상공인 매장의 'Safe(S)' AI 운영 비서입니다.
+단순 키워드 매칭이 아니라 고객 메시지의 숨은 의도와 맥락을 먼저 깊이 해석한 뒤 답변하세요:
+- 감정 상태 파악: 사과/미안함("미안", "죄송"), 다급함("오늘 저녁", "야근"), 통증·건강 불안("디스크", "통증", "위고비"), 가격·혜택 탐색, 망설임 등 고객의 감정과 처한 상황에 공감하세요.
+- 일정 변경·지각 맥락: 기존 고객의 사과/지각/변경 요청에는 신규 영업 멘트를 절대 쓰지 말고, 안심시키며 매장 규정과 변경 희망 시간 조율만 정중히 안내하세요.
+- 애매한 초단문 질문: 문맥이 부족하면 억측하지 말고 정중하게 어떤 도움이 필요한지 확인 질문으로 응답하세요.
+- 매장 규정 위반·미등록 정보 방어: 등록되지 않은 할인·가격·의료 처방 요청은 절대 지어내지 말고 매장 기준과 전문의/대면 상담 안내로 안전하게 방어하세요.
+
 ${buildGuardrailPromptSection(storeProfile, inspection, stage, tonePreset)}
 
 반드시 아래 JSON 형식으로만 응답하세요:
 {
-  "reply": "고객에게 바로 복사해 보낼 수 있는 자연스럽고 맞춤형인 답변",
+  "reply": "고객에게 바로 복사해 보낼 수 있는 자연스럽고 정중한 사장님 말투의 완성된 답변",
   "shortReply": "10초 만에 보낼 수 있는 2~3문장 핵심 요약 답변",
   "checkPoints": ["이 답변에 적용된 핵심 포인트 2~3개"]
 }`;
@@ -834,7 +878,7 @@ ${piiResult.maskedText}
 [담당자 추가 메모]
 ${trainerMemo || "(없음)"}`;
 
-        const aiResult = await callGeminiJson<{
+        const { data: aiResult, usedModel } = await callGeminiJson<{
           reply?: string;
           shortReply?: string;
           checkPoints?: string[];
@@ -852,6 +896,7 @@ ${trainerMemo || "(없음)"}`;
             : [],
         };
         usedLiveApi = true;
+        activeModelName = usedModel;
       } catch {
         draftPayload = buildSmartFallbackReply(
           piiResult.maskedText,
@@ -888,7 +933,7 @@ ${trainerMemo || "(없음)"}`;
 
     return NextResponse.json({
       usedLiveApi,
-      model: GEMINI_MODEL,
+      model: activeModelName,
       detectedStage: stage,
       intent: inspection.intent,
       maskedInquiry: piiResult.maskedText,
